@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>🕎 חידון חנוכה וסבא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+:root{--bg1:#0a1238;--bg2:#16256a;--ink:#1b1b3a;--gold:#f7c948;--c0:#e21b3c;--c1:#1368ce;--c2:#d89e00;--c3:#26890c;--c4:#8e44ad;--c5:#e67e22}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:'Rubik',system-ui,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(1200px 600px at 50% -10%,#2a3d9a 0%,transparent 60%),radial-gradient(2px 2px at 10% 20%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 80% 30%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 70%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 65% 85%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 90% 75%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 45% 40%,#fff6 50%,transparent 51%),linear-gradient(180deg,var(--bg2),var(--bg1));background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 110%,#f7c94833 0 300px,transparent 420px);z-index:-1}
+.amp{color:var(--gold)}
+.badge.sec{font-weight:800}.badge.sec.s{background:#ff7eb6;color:#3a0b24}.badge.sec.h{background:var(--gold);color:var(--ink)}
+.qtop{gap:8px}
+button{font-family:inherit;cursor:pointer;border:0}
+.wrap{max-width:1150px;margin:0 auto;padding:20px}.center{text-align:center}
+.hero{padding-top:10vh}
+.fam{font-size:clamp(44px,7vw,80px);display:flex;justify-content:center;gap:8px}
+.fam span{display:inline-block;animation:hop 1.6s ease-in-out infinite}
+.fam.small{font-size:38px}.fam.small span{animation:none}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+h1.logo{font-size:clamp(32px,5.5vw,62px);margin:10px 0;font-weight:800;color:#fff;text-shadow:0 0 24px #f7c94877}
+.sub{opacity:.92;font-size:19px}
+.btn{background:var(--gold);color:var(--ink);font-weight:800;font-size:22px;padding:14px 34px;border-radius:999px;box-shadow:0 6px 0 #0003,0 10px 30px #0002;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}.btn:disabled{opacity:.45}
+.btn.ghost{background:#ffffff26;color:#fff;border:2px solid #fff9;box-shadow:none}
+.btn.sm{font-size:19px;padding:12px 26px}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.card{background:#ffffff26;border:1px solid #ffffff55;border-radius:28px;padding:24px;backdrop-filter:blur(10px);box-shadow:0 20px 50px #0002}
+input{font-family:inherit;font-size:22px;padding:14px;border-radius:16px;border:2px solid #ffffff66;background:#ffffff2a;color:#fff;width:100%;text-align:center}
+input::placeholder{color:#fffb}
+.err{color:#fff;min-height:24px;margin-top:10px;font-weight:600}
+.lobby{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.joinurl{font-size:clamp(16px,2.2vw,26px);direction:ltr;word-break:break-all;font-weight:600}
+.pin{font-size:clamp(48px,8vw,96px);font-weight:800;letter-spacing:6px;direction:ltr;text-shadow:0 4px 0 #0002}
+.qr{background:#fff;padding:12px;border-radius:20px;width:240px;height:240px;box-shadow:0 10px 30px #0003}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.chip{background:#fff;color:var(--ink);padding:8px 18px;border-radius:30px;font-size:21px;font-weight:600;animation:pop .35s;box-shadow:0 4px 0 #0002}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badge{background:#ffffff33;border-radius:30px;padding:8px 18px;font-size:18px;font-weight:600}
+.badge.lvl{background:#fff;color:var(--ink)}
+.qcard{background:#fff;color:var(--ink);border-radius:26px;padding:20px 24px;margin:18px 0;display:flex;align-items:center;gap:20px;box-shadow:0 14px 40px #0003;animation:pop .4s}
+.qemoji{font-size:clamp(50px,7vw,84px)}
+.qtext{font-size:clamp(24px,3.6vw,42px);font-weight:800;line-height:1.3;flex:1}
+.mid{display:flex;justify-content:space-between;align-items:center;margin:6px 0 18px}
+.timer{width:100px;height:100px;border-radius:50%;background:#fff;color:var(--ink);font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px #ffffff44}
+.timer.hurry{background:var(--c0);color:#fff;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+.acount{text-align:center;font-size:20px}.acount b{font-size:46px;display:block}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}.answers.six{grid-template-columns:1fr 1fr 1fr}
+.ans{border-radius:20px;padding:20px;font-size:clamp(19px,2.6vw,30px);font-weight:700;display:flex;align-items:center;gap:14px;color:#fff;box-shadow:0 6px 0 #0003;position:relative;overflow:hidden;transition:opacity .3s,transform .3s;animation:pop .35s both}
+.ans .sh{font-size:1.4em}.ans.dim{opacity:.3}.ans.ok{transform:scale(1.04);outline:5px solid #fff}
+.ans .cnt{margin-inline-start:auto;background:#0003;border-radius:10px;padding:2px 12px;font-size:.8em}
+.ans.ok .cnt::before{content:"✓  "}
+.bar{position:absolute;bottom:0;right:0;height:7px;background:#fffa}
+.c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--c4)}.c5{background:var(--c5)}
+.olist{display:flex;flex-direction:column;gap:12px;max-width:820px;margin:0 auto}
+.oitem{border-radius:18px;padding:16px 20px;font-size:clamp(19px,2.6vw,28px);font-weight:700;display:flex;align-items:center;gap:14px;box-shadow:0 5px 0 #0003;animation:pop .35s both}
+.oitem.ok{background:#fff;color:var(--ink)}
+.num{background:#fff;color:var(--ink);border-radius:50%;min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.oitem.ok .num{background:var(--c3);color:#fff}
+.arrow{color:var(--c0);margin:0 10px}
+.mgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;max-width:900px;margin:0 auto}
+.mleft,.mright{border-radius:16px;padding:14px 18px;margin:10px 0;font-size:clamp(18px,2.4vw,26px);font-weight:700;box-shadow:0 5px 0 #0003}
+.mleft{background:#fff;color:var(--ink)}.mlink{font-size:44px}
+.hint{text-align:center;opacity:.9;font-size:18px;margin-top:14px}.hint.big{font-size:26px;font-weight:700}
+.lb{max-width:700px;margin:20px auto}
+.lbrow{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:20px;padding:12px 20px;margin:10px 0;font-size:25px;font-weight:600;animation:pop .35s both;box-shadow:0 5px 0 #0002}
+.lbrow .r{width:44px;font-weight:800;font-size:28px}.lbrow .av{font-size:30px}.lbrow .s{margin-inline-start:auto;font-weight:800;color:var(--c4)}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:30px 0}
+.pod{text-align:center;width:180px}.pod .av{font-size:60px;animation:hop 1.4s infinite}.pod .nm{font-size:24px;font-weight:800;margin:6px 0}
+.pod .blk{background:#fff;color:var(--ink);border-radius:18px 18px 0 0;font-size:46px;font-weight:800;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;box-shadow:0 10px 30px #0003}
+.pod.p1 .blk{height:200px;background:var(--gold)}.pod.p2 .blk{height:150px}.pod.p3 .blk{height:110px;background:#ffccbc}
+.small{font-size:14px;opacity:.85}a{color:#fff}
+/* player */
+.pbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0002;font-size:18px;font-weight:600}
+.pscreen{min-height:calc(100vh - 50px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;text-align:center}
+.ptype{background:#fff;color:var(--ink);border-radius:20px;padding:4px 14px;font-weight:700;font-size:15px;margin-bottom:8px}
+.pq{font-size:20px;font-weight:700;margin-bottom:8px;line-height:1.35}
+.tbar{height:9px;background:#ffffff33;border-radius:9px;width:100%;max-width:520px;margin:6px 0 14px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--gold);transform-origin:right}
+@keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:520px;flex:1;max-height:66vh}
+.pbtns.two{grid-template-columns:1fr}
+.pbtn{border-radius:20px;color:#fff;font-size:20px;font-weight:700;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 0 #0004;min-height:100px}
+.pbtn .sh{font-size:40px}.pbtn:active{transform:translateY(4px)}
+.plist{display:flex;flex-direction:column;gap:10px;width:100%;max-width:520px}
+.pitem{border-radius:16px;color:#fff;font-size:19px;font-weight:700;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 #0004;text-align:right}
+.pitem.picked{background:#fff;color:var(--ink)}.pitem.picked .num{background:var(--c4);color:#fff}
+.mrow{background:#ffffff26;border-radius:16px;padding:10px}
+.mname{font-weight:800;font-size:19px;margin-bottom:8px}
+.mchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mchip{border-radius:12px;color:#fff;font-size:15px;font-weight:700;padding:10px 6px;opacity:.75}
+.mchip.picked{opacity:1;outline:4px solid #fff;transform:scale(1.03)}
+.prow{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.huge{font-size:88px;margin:8px}.bounce{animation:hop 1.4s infinite}
+.res{border-radius:26px;padding:28px;width:100%;max-width:480px;box-shadow:0 14px 40px #0003}
+.res.good{background:var(--c3)}.res.bad{background:var(--c0)}.res.mid2{background:var(--c2)}
+.pts{font-size:34px;font-weight:800}
+.avs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.avs button{font-size:32px;background:#ffffff26;border-radius:14px;width:56px;height:56px;border:2px solid transparent}
+.avs button.sel{border-color:#fff;background:#ffffff55;transform:scale(1.1)}
+.spin{display:inline-block;animation:sp 1.4s linear infinite;font-size:60px}@keyframes sp{to{transform:rotate(360deg)}}
+.conf{position:fixed;top:-8vh;pointer-events:none;z-index:99;animation:fall 4s linear forwards}@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media(max-width:760px){.lobby{grid-template-columns:1fr}.qr{margin:0 auto}.answers.six{grid-template-columns:1fr 1fr}.pod{width:110px}.qcard{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== השאלות — אפשר לערוך =====
+ type: "mc" (4 תשובות) | "tf" (נכון/לא נכון) | "order" (לכתוב בסדר הנכון) | "match" (זוגות נכונים)
+ sec: "h" = חנוכה, "s" = סבא.  c = התשובה הנכונה (מתחילים מ-0). t = שניות. */
+const FAM=[];
+const QUESTIONS=[
+ {sec:"h",type:"mc",e:"🕯️",t:20,q:"כמה נרות מדליקים בלילה האחרון של חנוכה, כולל השמש?",a:["8","9","10","7"],c:1},
+ {sec:"s",type:"mc",e:"✈️",t:20,q:"מאיזו ארץ עלה סבא לישראל?",a:["מרוקו","לוב","תוניסיה","אלג'יריה"],c:2},
+ {sec:"h",type:"mc",e:"🎲",t:20,q:"אילו אותיות כתובות על סביבון בחוץ לארץ?",a:["נ ג ה פ","נ ג ה ש","א ב ג ד","ח נ ו כ"],c:1},
+ {sec:"h",type:"order",e:"📜",t:40,q:"סדרו את סיפור חנוכה לפי הסדר:",a:["אנטיוכוס גוזר גזירות","מתתיהו פותח במרד","יהודה המכבי מנצח בקרבות","טיהור המקדש ונס פך השמן"]},
+ {sec:"s",type:"mc",e:"😎",t:20,q:"איך קראו לסבא בתוניס — כינוי שהרבה אחיינים מכירים עד היום?",a:["ז'וז'ו","ז'ואל","ז'אקו","ג'וני"],c:1},
+ {sec:"h",type:"mc",e:"🙏",t:20,q:"איזו תפילה מוסיפים בחנוכה בתפילת העמידה ובברכת המזון?",a:["יעלה ויבוא","עננו","על הניסים","אבינו מלכנו"],c:2},
+ {sec:"h",type:"tf",e:"🔥",t:15,q:"בלילה השני של חנוכה מברכים גם \"שהחיינו\".",c:1},
+ {sec:"s",type:"mc",e:"👨‍🍳",t:20,q:"מה סבא למד בפנימיית נווה עמיאל?",a:["נגרות","חשמל","בישול","מכונאות רכב"],c:2},
+ {sec:"h",type:"match",e:"🧩",t:45,q:"התאימו כל דמות לתפקיד שלה:",pairs:[["מתתיהו","הכהן שפתח במרד"],["יהודה המכבי","מפקד הלוחמים"],["אנטיוכוס","המלך היווני"],["יהודית","הגיבורה שהביסה את הולופרנס"]]},
+ {sec:"h",type:"mc",e:"⏳",t:20,q:"כמה זמן לפחות צריכים נרות החנוכה לדלוק?",a:["5 דקות","חצי שעה","שעתיים","כל הלילה"],c:1},
+ {sec:"s",type:"mc",e:"🍲",t:20,q:"בצעירותו סבא בישל לאישיות מפורסמת, שלימים הייתה ראש ממשלה ונשיא המדינה. למי?",a:["יצחק רבין","מנחם בגין","שמעון פרס","גולדה מאיר"],c:2},
+ {sec:"h",type:"tf",e:"🕯️",t:15,q:"בערב שבת מדליקים קודם נרות חנוכה ורק אחר כך נרות שבת.",c:0},
+ {sec:"h",type:"mc",e:"🎶",t:20,q:"איזה שיר נוהגים לשיר אחרי הדלקת הנרות?",a:["מעוז צור","אדון עולם","ירושלים של זהב","הבה נגילה"],c:0},
+ {sec:"s",type:"tf",e:"🪖",t:15,q:"סבא שירת בצבא בחיל הים.",c:1},
+ {sec:"h",type:"match",e:"🕎",t:45,q:"התאימו כל סמל חנוכה למה שהוא:",pairs:[["שמש","הנר שמדליק את כולם"],["פך שמן","הספיק לשמונה ימים"],["סביבון","מסתובב ומשחקים בו"],["דמי חנוכה","מתנה לילדים"]]},
+ {sec:"h",type:"mc",e:"✨",t:20,q:"כמה ברכות מברכים בלילה הראשון של חנוכה?",a:["1","2","3","4"],c:2},
+ {sec:"s",type:"mc",e:"🌋",t:20,q:"כשסבא היה מתעצבן, הוא היה אומר: \"אל תעלה לי את ה...\"",a:["הלחץ דם","הסנטה מריה","הקפה","הסבלנות"],c:1},
+ {sec:"h",type:"tf",e:"📖",t:15,q:"בכל יום מימי חנוכה קוראים בתורה.",c:0},
+ {sec:"h",type:"mc",e:"🫙",t:20,q:"לפי המסורת, לכמה ימים הספיק פך השמן הטהור שנמצא?",a:["יום אחד","שלושה ימים","שבעה ימים","שמונה ימים"],c:0},
+ {sec:"s",type:"order",e:"🛤️",t:45,q:"סדרו את הדרך של סבא לפי הסדר:",a:["עלה לארץ מתוניס","למד בישול בנווה עמיאל","שירת בחיל האוויר","עבד יותר מ-20 שנה בסנפרוסט באשדוד","עובד ברשת מחסני השוק"]},
+ {sec:"h",type:"mc",e:"💡",t:20,q:"מה אסור לעשות עם האור של נרות החנוכה?",a:["להסתכל עליו","להשתמש בו, למשל לקרוא לאורו","לשיר לידו","לצלם אותו"],c:1},
+ {sec:"h",type:"tf",e:"🍩",t:15,q:"אוכלים מאכלים מטוגנים בשמן בחנוכה, זכר לנס פך השמן.",c:0},
+ {sec:"s",type:"tf",e:"🏨",t:15,q:"סבא התקבל לעבוד כטבח בבית מלון, אבל בסוף לא עבד שם.",c:0},
+ {sec:"h",type:"mc",e:"🗺️",t:20,q:"מאיזו עיר יצאו מתתיהו ובניו החשמונאים?",a:["ירושלים","חברון","מודיעין","בית לחם"],c:2},
+ {sec:"h",type:"mc",e:"🧮",t:25,q:"כמה נרות מדליקים בסך הכול בכל ימי החנוכה, כולל השמש?",a:["36","40","44","52"],c:2},
+ {sec:"s",type:"match",e:"🔗",t:45,q:"התאימו: מה סבא עשה בכל מקום?",pairs:[["נווה עמיאל","למד בישול"],["חיל האוויר","שירת בצבא"],["ספרי תורה ומזוזות","תיקן אותם"],["מחסני השוק","עובד שם היום"]]},
+ {sec:"h",type:"tf",e:"🛠️",t:15,q:"בחנוכה אסור לעבוד, כמו בשבת.",c:1},
+ {sec:"h",type:"mc",e:"📅",t:20,q:"באיזה תאריך עברי מתחילה חנוכה?",a:["כ\"ה בכסלו","כ\"ה בטבת","ט\"ו בשבט","י\"ד באדר"],c:0},
+ {sec:"s",type:"mc",e:"🎂",t:20,q:"ומה מאחלים היום לסבא ז'ואל?",a:["מזל טוב!","עד 120!","בריאות ושמחה!","את כל התשובות!"],c:3}
+];
+
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBBC1hru-Q3ERqGhhFI487FnFmxWM1qsGg",
+  authDomain:"hanukkah-quiz-5c11f.firebaseapp.com",
+  databaseURL:"https://hanukkah-quiz-5c11f-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"hanukkah-quiz-5c11f",
+  storageBucket:"hanukkah-quiz-5c11f.firebasestorage.app",
+  messagingSenderId:"215585935486",
+  appId:"1:215585935486:web:1d86a328b6ca380bda082f"
+};
+let fdb=null;
+/* relay over Firebase: each message is pushed, read once by the listener, then deleted */
+function makeNet(onReady,onMsg){
+  const qs=[];let ready=false;
+  const conn=fdb.ref(".info/connected"),cb=s=>{if(s.val()&&!ready){ready=true;onReady()}};
+  conn.on("value",cb);
+  return{
+    sub(t){const r=fdb.ref("relay/"+t),q=r.orderByKey().startAt(r.push().key);
+      q.on("child_added",s=>{const d=s.val();s.ref.remove().catch(()=>{});onMsg(t,d)});qs.push(q)},
+    pub(t,d){fdb.ref("relay/"+t).push(d).catch(()=>{})},
+    end(){conn.off("value",cb);qs.forEach(q=>q.off())}};
+}
+
+const COLORS=6;
+const SHAPES=["▲","◆","●","■","★","♥"];
+const TYPE_LBL={mc:"🎯 שאלה אמריקאית",tf:"✅ נכון או לא נכון",who:"🕵️ מי זה?",order:"🔢 סדרו לפי הסדר",match:"🧩 התאמה"};
+const AVATARS=["😎","🦁","🐼","🦊","🐸","🦄","🐵","🐯","🐙","🦉","🌟","🍕","🚀","🎈"];
+const TOPIC="hanukkah-saba-2026/";
+const app=document.getElementById("app");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const params=new URLSearchParams(location.search);
+const BASE=location.origin+location.pathname;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* deterministic shuffle per question so host and phones show the same order */
+function perm(n,seed){const a=[...Array(n).keys()];let s=(seed*7919+13)%233280;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(n>1&&(a[0]===0||a.every((v,i)=>v===i)))a.push(a.shift());return a}
+function opts(Q){return Q.type==="tf"?["נכון","לא נכון"]:Q.type==="who"?FAM.map(f=>f.n):Q.a}
+function optEmoji(Q,i){return Q.type==="who"?FAM[i].e:Q.type==="tf"?(i?"✗":"✓"):SHAPES[i]}
+function isMulti(Q){return Q.type==="order"||Q.type==="match"}
+function nItems(Q){return Q.type==="match"?Q.pairs.length:Q.a.length}
+/* fraction correct 0..1 */
+function grade(Q,a){
+  if(!isMulti(Q))return a===Q.c?1:0;
+  const n=nItems(Q);if(!Array.isArray(a)||a.length!==n)return 0;
+  let ok=0;for(let i=0;i<n;i++)if(a[i]===i)ok++;return ok/n;
+}
+
+let AC;function beep(f,d,type){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function fanfare(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.25,"triangle"),i*150))}
+function confetti(){const e=["🍩","🕎","🎂","✨","🎈","🪙","🎉"];for(let i=0;i<50;i++){const s=document.createElement("div");s.className="conf";s.textContent=e[i%e.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*2+"s";s.style.fontSize=20+Math.random()*26+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),7000)}}
+
+/* ================= HOST ================= */
+const H={pin:null,net:null,players:{},meta:{state:"lobby",q:-1},answers:{},qEnd:0,timer:null,lastKey:"",lastTick:0};
+const newPin=()=>String(100000+Math.floor(Math.random()*900000));
+function saveHost(){store("hs_host",{pin:H.pin,players:H.players,meta:H.meta})}
+function hostHome(){
+  const prev=load("hs_host",null);
+  app.innerHTML=`<div class="wrap center hero">
+   <div class="fam">${["🕎","🍩","🎂","👴🏻","🎲","🎉"].map((f,i)=>`<span style="animation-delay:${i*.12}s">${f}</span>`).join("")}</div>
+   <h1 class="logo">חידון חנוכה <span class="amp">&</span> סבא ז'ואל</h1>
+   <p class="sub">${QUESTIONS.length} שאלות על חנוכה ועל סבא · אמריקאיות, נכון/לא נכון, סידור והתאמה</p>
+   <div class="actions"><button class="btn" onclick="startHost(newPin())">צרו משחק חדש ✨</button>
+   ${prev&&prev.meta&&prev.meta.state!=="end"?`<button class="btn ghost" onclick="resumeHost()">המשך משחק ${esc(prev.pin)}</button>`:""}</div></div>`;
+}
+function resumeHost(){const prev=load("hs_host",null);if(!prev)return hostHome();H.players=prev.players||{};H.meta=prev.meta||{state:"lobby",q:-1};startHost(prev.pin)}
+function connecting(msg){app.innerHTML=`<div class="wrap center" style="padding-top:20vh"><div class="spin">💛</div><p class="sub">${msg}</p></div>`}
+function startHost(pin){
+  beep(660,.1);H.pin=pin;connecting("פותחים את המשחק…");
+  if(H.net)H.net.end();let first=true;
+  H.net=makeNet(()=>{if(!first)return;first=false;saveHost();H.lastKey="";if(H.meta.state==="question")startQuestion(H.meta.q);else hostRender()},(t,d)=>onHostData(d));
+  H.net.sub(TOPIC+pin+"/up");
+  setTimeout(()=>{if(first)app.innerHTML=`<div class="wrap center" style="padding-top:20vh"><h2>אין חיבור לשרת המשחק 😕</h2><p class="sub">בדקו את חיבור האינטרנט ונסו שוב.</p><button class="btn" onclick="location.reload()">נסו שוב</button></div>`},15000);
+  clearInterval(H.pulse);H.pulse=setInterval(()=>{broadcast();hostUpdate()},4000);
+}
+const isOnline=p=>p&&Date.now()-(p.seen||0)<30000;
+function validAns(Q,a){
+  if(!isMulti(Q))return Number.isInteger(a)&&a>=0&&a<opts(Q).length;
+  const n=nItems(Q);return Array.isArray(a)&&a.length===n&&a.every(x=>Number.isInteger(x)&&x>=0&&x<n);
+}
+function onHostData(d){
+  if(!d||typeof d!=="object"||typeof d.pid!=="string")return;
+  const pid=d.pid.slice(0,40);
+  if(d.type==="join"){
+    const p=H.players[pid]||{score:0,streak:0};
+    p.name=String(d.name||"שחקן").slice(0,16);p.avatar=AVATARS.includes(d.avatar)?d.avatar:"😎";p.seen=Date.now();
+    H.players[pid]=p;saveHost();sendTo(pid);hostUpdate();
+  }else if(!H.players[pid])return;
+  else if(d.type==="ping")H.players[pid].seen=Date.now();
+  else if(d.type==="answer"){
+    const m=H.meta;H.players[pid].seen=Date.now();
+    if(m.state==="question"&&d.q===m.q&&!H.answers[pid]&&validAns(QUESTIONS[m.q],d.a)&&Date.now()<=H.qEnd+1500){
+      H.answers[pid]={a:d.a,t:Math.min(Date.now(),H.qEnd)};hostUpdate();
+    }
+    sendTo(pid);
+  }
+}
+function sendTo(pid){
+  if(!H.net)return;const m=H.meta;
+  H.net.pub(TOPIC+H.pin+"/p/"+pid,{type:"state",meta:{state:m.state,q:m.q,remaining:m.state==="question"?Math.max(0,H.qEnd-Date.now()):0},
+    me:{...H.players[pid],answered:H.answers[pid]?1:null}});
+}
+const broadcast=()=>Object.keys(H.players).forEach(sendTo);
+function setMeta(patch){Object.assign(H.meta,patch);saveHost();broadcast();hostRender()}
+const sorted=()=>Object.entries(H.players).map(([id,p])=>({id,...p})).sort((a,b)=>(b.score||0)-(a.score||0));
+
+function qHeader(m,Q){return `<div class="qtop"><span class="badge">שאלה ${m.q+1} מתוך ${QUESTIONS.length}</span><span class="badge sec ${Q.sec}">${Q.sec==="s"?"🎂 על סבא":"🕎 חנוכה"}</span><span class="badge lvl">${TYPE_LBL[Q.type]}</span></div>
+  <div class="qcard"><div class="qemoji">${Q.e}</div><div class="qtext">${esc(Q.q)}</div></div>`}
+function tiles(Q,reveal,counts){
+  const o=opts(Q),tot=Math.max(1,(counts||[]).reduce((a,b)=>a+b,0));
+  return `<div class="answers ${Q.type==="who"?"six":""} ${Q.type==="tf"?"two":""}">${o.map((t,i)=>{
+    const cls=Q.type==="tf"?(i?"c0":"c3"):"c"+(i%COLORS);
+    return `<div class="ans ${cls} ${reveal?(i===Q.c?"ok":"dim"):""}" style="animation-delay:${i*.07}s"><span class="sh">${optEmoji(Q,i)}</span><span class="tx">${esc(t)}</span>${reveal?`<span class="cnt">${counts[i]||0}</span><span class="bar" style="width:${(counts[i]||0)/tot*100}%"></span>`:""}</div>`}).join("")}</div>`;
+}
+function hostRender(){
+  const m=H.meta,key=m.state+":"+m.q;
+  if(key===H.lastKey)return hostUpdate();H.lastKey=key;
+  const Q=QUESTIONS[m.q];
+  if(m.state==="lobby"){
+    const url=BASE+"?pin="+H.pin;
+    app.innerHTML=`<div class="wrap"><div class="center"><div class="fam small">${["🕎","🎂","👴🏻"].map(f=>`<span>${f}</span>`).join("")}</div><h1 class="logo">חידון חנוכה <span class="amp">&</span> סבא ז'ואל</h1></div>
+    <div class="card lobby"><div class="center">
+      <div class="sub">סרקו את הברקוד או היכנסו לכתובת:</div>
+      <div class="joinurl">${esc(BASE)}</div>
+      <div class="sub" style="margin-top:14px">קוד המשחק:</div>
+      <div class="pin">${H.pin.slice(0,3)} ${H.pin.slice(3)}</div></div>
+      <img class="qr" alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(url)}"></div>
+    <div class="chips" id="plist"></div>
+    <div class="actions"><button class="btn" id="startBtn" onclick="startQuestion(0)">יוצאים לדרך! 🚀</button></div></div>`;
+  }else if(m.state==="question"){
+    let body="";
+    if(Q.type==="order"){const p=perm(Q.a.length,m.q+7);body=`<div class="olist">${p.map((k,i)=>`<div class="oitem c${i%COLORS}" style="animation-delay:${i*.08}s"><span class="sh">${SHAPES[i]}</span>${esc(Q.a[k])}</div>`).join("")}</div><p class="hint">בטלפון: לחצו על הפריטים לפי הסדר הנכון</p>`}
+    else if(Q.type==="match"){const p=perm(Q.pairs.length,m.q+11);body=`<div class="mgrid"><div>${Q.pairs.map((pr,i)=>`<div class="mleft">${esc(pr[0])}</div>`).join("")}</div><div class="mlink">🔗</div><div>${p.map((k,i)=>`<div class="mright c${i%COLORS}">${esc(Q.pairs[k][1])}</div>`).join("")}</div></div><p class="hint">בטלפון: בחרו לכל שם את ההתאמה שלו</p>`}
+    else body=tiles(Q,false);
+    app.innerHTML=`<div class="wrap">${qHeader(m,Q)}
+     <div class="mid"><div class="timer" id="timer">${Q.t||20}</div><div class="acount"><b id="acount">0</b>ענו</div></div>
+     ${body}<div class="actions"><button class="btn ghost" onclick="reveal()">גלו את התשובה ←</button></div></div>`;
+  }else if(m.state==="reveal"){
+    let body="";
+    if(Q.type==="order")body=`<div class="olist">${Q.a.map((t,i)=>`<div class="oitem ok" style="animation-delay:${i*.15}s"><span class="num">${i+1}</span>${esc(t)}</div>`).join("")}</div>`;
+    else if(Q.type==="match")body=`<div class="olist">${Q.pairs.map((pr,i)=>`<div class="oitem ok" style="animation-delay:${i*.15}s">${esc(pr[0])} <span class="arrow">🔗</span> ${esc(pr[1])}</div>`).join("")}</div>`;
+    else body=tiles(Q,true,m.counts||[]);
+    const full=m.full||0,tot=m.total||0;
+    app.innerHTML=`<div class="wrap">${qHeader(m,Q)}${body}
+     ${isMulti(Q)?`<p class="hint big">🎯 ${full} מתוך ${tot} צדקו בכול</p>`:""}
+     <div class="actions"><button class="btn" onclick="setMeta({state:'leaderboard'})">טבלת המובילים 🏆</button></div></div>`;
+  }else if(m.state==="leaderboard"){
+    const last=m.q+1>=QUESTIONS.length;
+    app.innerHTML=`<div class="wrap center"><h1 class="logo">🏆 המובילים</h1><div class="lb" id="lb"></div>
+     <div class="actions"><button class="btn" onclick="${last?"setMeta({state:'end'})":"startQuestion("+(m.q+1)+")"}">${last?"לטקס הניצחון 🎉":"לשאלה הבאה ←"}</button></div></div>`;
+  }else if(m.state==="end"){
+    app.innerHTML=`<div class="wrap center"><h1 class="logo">🕎 חג שמח ומזל טוב לסבא ז'ואל! 🎂</h1><div id="pod"></div>
+     <p class="sub">עד 120 בבריאות ובשמחה! 💛</p>
+     <div class="actions"><button class="btn ghost" onclick="newGame()">משחק חדש</button></div></div>`;
+    fanfare();confetti();
+  }
+  hostUpdate();
+}
+function hostUpdate(){
+  const m=H.meta;const online=Object.values(H.players).filter(isOnline).length;
+  if(m.state==="lobby"&&$("plist")){
+    const ps=Object.values(H.players);
+    $("plist").innerHTML=ps.length?ps.map(p=>`<span class="chip" style="${isOnline(p)?"":"opacity:.45"}">${esc(p.avatar)} ${esc(p.name)}</span>`).join(""):`<span class="sub">מחכים לשחקנים… ✨</span>`;
+    $("startBtn").disabled=!ps.length;$("startBtn").textContent=`יוצאים לדרך! 🚀 (${ps.length} שחקנים)`;
+  }else if(m.state==="question"&&$("acount")){
+    const a=Object.keys(H.answers).length;$("acount").textContent=a;
+    if(online&&a>=online)setTimeout(reveal,500);
+  }else if(m.state==="leaderboard"&&$("lb")){
+    $("lb").innerHTML=sorted().slice(0,6).map((p,i)=>`<div class="lbrow" style="animation-delay:${i*.12}s"><span class="r">${["🥇","🥈","🥉"][i]||i+1}</span><span class="av">${esc(p.avatar)}</span><span>${esc(p.name)}</span><span class="s">${p.score||0}</span></div>`).join("");
+  }else if(m.state==="end"&&$("pod")){
+    const s=sorted(),order=[1,0,2];
+    $("pod").innerHTML=`<div class="podium">${order.map(i=>s[i]?`<div class="pod p${i+1}"><div class="av">${esc(s[i].avatar)}</div><div class="nm">${esc(s[i].name)}</div><div class="small">${s[i].score||0} נק'</div><div class="blk">${i+1}</div></div>`:"").join("")}</div>`;
+  }
+}
+function startQuestion(i){
+  beep(660,.12);const t=(QUESTIONS[i].t||20)*1000;
+  H.answers={};H.qStart=Date.now();H.qEnd=H.qStart+t;H.lastTick=0;clearInterval(H.timer);
+  H.timer=setInterval(()=>{const r=Math.ceil((H.qEnd-Date.now())/1000),el=$("timer");
+    if(el){el.textContent=Math.max(0,r);el.classList.toggle("hurry",r<=5)}
+    if(r<=5&&r>0&&r!==H.lastTick){H.lastTick=r;beep(880,.08)}
+    if(r<=0)reveal()},200);
+  setMeta({state:"question",q:i,counts:null});
+}
+function reveal(){
+  const m=H.meta;if(m.state!=="question")return;clearInterval(H.timer);
+  const Q=QUESTIONS[m.q],limit=H.qEnd-H.qStart,counts=Array(opts(Q)?.length||0).fill(0);let full=0,total=0;
+  for(const [pid,p] of Object.entries(H.players)){
+    const a=H.answers[pid];let pts=0,frac=0,answered=false;
+    if(a){answered=true;total++;frac=grade(Q,a.a);if(!isMulti(Q))counts[a.a]++;if(frac===1)full++;
+      if(frac>0){const tf=Math.min(1,Math.max(0,(a.t-H.qStart)/limit));pts=Math.round(1000*(1-tf/2)*frac)+(frac===1?Math.min(p.streak||0,5)*100:0)}}
+    p.score=(p.score||0)+pts;p.streak=frac===1?(p.streak||0)+1:0;p.last={q:m.q,pts,frac,answered};
+  }
+  sorted().forEach((p,i)=>H.players[p.id].rank=i+1);
+  setMeta({state:"reveal",counts,full,total});beep(1046,.35,"triangle");
+}
+function newGame(){clearInterval(H.timer);clearInterval(H.pulse);localStorage.removeItem("hs_host");if(H.net)H.net.end();
+  Object.assign(H,{pin:null,net:null,players:{},meta:{state:"lobby",q:-1},answers:{},lastKey:""});hostHome()}
+window.addEventListener("beforeunload",e=>{if(H.pin&&H.meta.state!=="end"&&H.meta.state!=="lobby"){e.preventDefault();e.returnValue=""}});
+
+/* ================= PLAYER ================= */
+const P={pin:null,pid:null,net:null,meta:null,me:null,recvAt:0,local:{},draft:[],lastKey:"",everConnected:false,av:AVATARS[Math.floor(Math.random()*AVATARS.length)],name:""};
+function playerHome(err){
+  const pin=params.get("pin")||"",saved=load("hs_me",{});if(saved.av)P.av=saved.av;
+  app.innerHTML=`<div class="wrap center" style="max-width:480px;padding-top:4vh">
+   <div class="fam small">${["🕎","🎂","👴🏻"].map(f=>`<span>${f}</span>`).join("")}</div><h1 class="logo">חידון חנוכה <span class="amp">&</span> סבא ז'ואל</h1>
+   <div class="card">
+    <input id="pin" inputmode="numeric" maxlength="7" placeholder="קוד משחק" value="${esc(pin)}" style="margin-bottom:12px">
+    <input id="nm" maxlength="16" placeholder="השם שלך" autocomplete="off" value="${esc(saved.name||"")}">
+    <div class="avs">${AVATARS.map(a=>`<button class="${a===P.av?"sel":""}" onclick="pickAv(this,'${a}')">${a}</button>`).join("")}</div>
+    <button class="btn" style="width:100%" onclick="joinGame()">כניסה למשחק</button>
+    <div class="err" id="err">${esc(err||"")}</div></div>
+   <p class="small"><a href="?host">אני המנחה — ליצירת משחק</a></p></div>`;
+}
+function pickAv(b,a){P.av=a;document.querySelectorAll(".avs button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
+function joinGame(){
+  const pin=$("pin").value.replace(/\D/g,""),name=$("nm").value.trim(),err=$("err");
+  if(pin.length!==6)return err.textContent="קוד המשחק הוא 6 ספרות";
+  if(!name)return err.textContent="מה השם שלך?";
+  err.textContent="מתחברים…";P.pin=pin;P.name=name;P.everConnected=false;store("hs_me",{name,av:P.av});
+  const ids=load("hs_ids",{});P.pid=ids[pin]||(Math.random().toString(36).slice(2)+Date.now().toString(36));ids[pin]=P.pid;store("hs_ids",ids);
+  P.local=load("hs_a_"+pin,{});
+  if(P.net)P.net.end();
+  P.net=makeNet(()=>sendJoin(),(t,d)=>{if(d&&d.type==="state"){P.everConnected=true;P.meta=d.meta;P.me=d.me;P.recvAt=Date.now();playerRender()}});
+  P.net.sub(TOPIC+pin+"/p/"+P.pid);
+  clearInterval(P.pulse);
+  P.pulse=setInterval(()=>{
+    if(!P.everConnected)sendJoin();else up({type:"ping"});
+    const m=P.meta;if(m&&m.state==="question"&&P.local[m.q]!==undefined&&P.me&&P.me.answered==null)up({type:"answer",q:m.q,a:P.local[m.q]});
+    if(P.everConnected&&Date.now()-P.recvAt>15000)showReconnecting();
+  },2500);
+  clearTimeout(P.joinTimeout);
+  P.joinTimeout=setTimeout(()=>{if(!P.everConnected&&$("err"))$("err").textContent="לא מצאנו משחק פעיל עם הקוד הזה. ודאו שמסך המנחה פתוח ושהקוד נכון."},15000);
+}
+const up=d=>P.net&&P.net.pub(TOPIC+P.pin+"/up",{...d,pid:P.pid});
+const sendJoin=()=>up({type:"join",name:P.name,avatar:P.av});
+function showReconnecting(){app.innerHTML=`<div class="pscreen"><div class="spin">💛</div><p class="sub">מתחברים מחדש…</p></div>`;P.lastKey=""}
+function playerRender(force){
+  const m=P.meta,me=P.me;if(!m||!me)return;
+  const ans=P.local[m.q];
+  const key=[m.state,m.q,ans!==undefined?1:"",me.last?me.last.q:"",me.score,me.rank].join("|");
+  if(key===P.lastKey&&!force)return;
+  if(P.draftQ!==m.q){P.draftQ=m.q;P.draft=[]}
+  P.lastKey=key;
+  const bar=`<div class="pbar"><span>${esc(me.avatar)} ${esc(me.name)}</span><span>⭐ ${me.score||0}</span></div>`;
+  let body="";
+  if(m.state==="lobby")body=`<div class="huge bounce">${esc(me.avatar)}</div><h2>נכנסת! 🎉</h2><p class="sub">רואים את השם שלך על המסך?<br>מחכים שהמשחק יתחיל…</p>`;
+  else if(m.state==="question"){
+    const Q=QUESTIONS[m.q];
+    if(ans!==undefined)body=`<div class="huge bounce">📨</div><h2>התשובה נשלחה!</h2><p class="sub">נחכה לכולם…</p>`;
+    else{
+      const left=Math.max(0,m.remaining-(Date.now()-P.recvAt));
+      body=`<div class="ptype">${Q.sec==="s"?"🎂 על סבא · ":"🕎 "}${TYPE_LBL[Q.type]}</div><div class="pq">${Q.e} ${esc(Q.q)}</div><div class="tbar"><i style="animation:shrink ${left}ms linear forwards"></i></div>`+playerInputs(Q,m.q);
+    }
+  }else if(m.state==="reveal"){
+    const l=me.last;
+    if(!l||l.q!==m.q||!l.answered)body=`<div class="res bad"><div class="huge">⏰</div><h2>פספסת את השאלה</h2><p>נתפוס את הבאה! 💪</p></div>`;
+    else if(l.frac===1){body=`<div class="res good"><div class="huge">✓</div><h2>נכון! כל הכבוד</h2><div class="pts">+${l.pts}</div></div>`;beep(784,.2,"triangle")}
+    else if(l.frac>0)body=`<div class="res mid2"><div class="huge">🙂</div><h2>כמעט! חלק נכון</h2><div class="pts">+${l.pts}</div></div>`;
+    else body=`<div class="res bad"><div class="huge">✗</div><h2>לא הפעם</h2><p>בפעם הבאה! 💪</p></div>`;
+    body+=`<p class="sub">את/ה במקום ${me.rank||"-"}</p>`;
+  }else if(m.state==="leaderboard")body=`<div class="huge">🏆</div><h2>את/ה במקום ${me.rank||"-"}</h2><p class="sub">${me.score||0} נקודות</p><p>תסתכלו על המסך הגדול!</p>`;
+  else if(m.state==="end"){const r=me.rank||0;
+    body=`<div class="huge bounce">${r===1?"🥇":r===2?"🥈":r===3?"🥉":"💛"}</div><h2>${r&&r<=3?"עלית לפודיום!":"כל הכבוד!"}</h2><p class="sub">סיימת במקום ${r||"-"} עם ${me.score||0} נקודות</p>`;
+    if(r&&r<=3)confetti()}
+  app.innerHTML=bar+`<div class="pscreen">${body}</div>`;
+}
+function playerInputs(Q,q){
+  if(Q.type==="order"){
+    const p=perm(Q.a.length,q+7),d=P.draft;
+    return `<div class="plist">${p.map((k,i)=>{const pos=d.indexOf(k);return `<button class="pitem c${i%COLORS} ${pos>=0?"picked":""}" onclick="pickOrder(${k})"><span class="num">${pos>=0?pos+1:SHAPES[i]}</span>${esc(Q.a[k])}</button>`}).join("")}</div>
+     <div class="prow"><button class="btn ghost sm" onclick="P.draft=[];playerRender(true)">איפוס</button><button class="btn sm" ${d.length===Q.a.length?"":"disabled"} onclick="submit(P.draft.slice())">שליחה ✓</button></div>`;
+  }
+  if(Q.type==="match"){
+    const n=Q.pairs.length,p=perm(n,q+11),d=P.draft;
+    return `<div class="plist">${Q.pairs.map((pr,i)=>`<div class="mrow"><div class="mname">${esc(pr[0])}</div><div class="mchips">${p.map((k,j)=>`<button class="mchip c${j%COLORS} ${d[i]===k?"picked":""}" onclick="pickMatch(${i},${k})">${esc(Q.pairs[k][1])}</button>`).join("")}</div></div>`).join("")}</div>
+     <div class="prow"><button class="btn sm" ${[...Array(n).keys()].every(i=>d[i]!==undefined)?"":"disabled"} onclick="submit([...Array(${n}).keys()].map(i=>P.draft[i]))">שליחה ✓</button></div>`;
+  }
+  const o=opts(Q);
+  return `<div class="pbtns ${Q.type==="who"?"six":""} ${Q.type==="tf"?"two":""}">${o.map((t,i)=>{const cls=Q.type==="tf"?(i?"c0":"c3"):"c"+(i%COLORS);
+    return `<button class="pbtn ${cls}" onclick="submit(${i})"><span class="sh">${optEmoji(Q,i)}</span>${esc(t)}</button>`}).join("")}</div>`;
+}
+function pickOrder(k){const d=P.draft,i=d.indexOf(k);if(i>=0)d.splice(i,1);else d.push(k);if(navigator.vibrate)navigator.vibrate(15);playerRender(true)}
+function pickMatch(i,k){P.draft[i]=k;if(navigator.vibrate)navigator.vibrate(15);playerRender(true)}
+function submit(a){
+  const q=P.meta.q;if(P.local[q]!==undefined)return;
+  P.local[q]=a;store("hs_a_"+P.pin,P.local);if(navigator.vibrate)navigator.vibrate(40);
+  up({type:"answer",q,a});P.lastKey="";playerRender();
+}
+
+/* ================= boot ================= */
+if(typeof firebase==="undefined"||!(fdb=(firebase.initializeApp(FIREBASE_CONFIG),firebase.database())))app.innerHTML=`<div class="wrap center"><h2>לא הצלחנו לטעון את המשחק</h2><p>בדקו את החיבור לאינטרנט ורעננו את הדף.</p></div>`;
+else params.has("host")?hostHome():playerHome();
+</script>
+</body>
+</html>
